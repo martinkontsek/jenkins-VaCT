@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+
+docker stop sample_app
+docker rm -v sample_app
+docker rmi sample_app:latest
+
+docker build -t sample_app:latest .
+docker run --name sample_app -p 8080:8080 sample_app:latest
